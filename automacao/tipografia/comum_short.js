@@ -151,7 +151,7 @@ const SC = (() => {
   function legenda(textos, tempos, y = 1380, w = COL * 0.95) {
     const r = row(textos, { width: w, center: true });
     r.forEach((wd, k) => { const t0 = tempos[Math.min(k, tempos.length - 1)];
-      tl.set(wd, { y: y + 26, a: 0 }, Math.max(0, t0 - 0.02)); tl.to(wd, { y, a: 1, duration: 0.35, ease: "power2.out" }, t0); });
+      tl.set(wd, { y: y + 26, a: 0 }, Math.max(0, t0 - 0.02)); tl.to(wd, { y, a: 1, duration: 0.2, ease: "power2.out" }, t0); });
     return r;
   }
   // decoração de Natal: guirlanda com bolas e luzes no topo, neve leve e estrela no selo (desenhado sobre o fundo)
