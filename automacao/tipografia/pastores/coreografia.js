@@ -20,7 +20,7 @@ SC.fundo(IMGS, [
 ], DURACAO);
 // abertura forte: impacto + zoom no instante 0 (o Short não começa parado nem mudo)
 sfx(0.02, "impacto_pesado", 0.8); sfx(0.02, "braam", 0.35); SC.punch(0.02, 0.06);
-SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 4");
+SC.natal(); SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 4");
 function pov(desde, chaves = {}) {
   const k0 = SC.i(desde); const P = PALAVRAS.slice(k0).filter((w) => !/^comenta$/i.test(w[0])); let blocos = [], cur = [];
   for (let k = k0; k < PALAVRAS.length; k++) {

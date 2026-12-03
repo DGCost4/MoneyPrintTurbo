@@ -22,7 +22,7 @@ SC.fundo(IMGS, [
 ], DURACAO);
 // abertura forte: impacto + zoom no instante 0 (o Short não começa parado nem mudo)
 sfx(0.02, "impacto_pesado", 0.8); sfx(0.02, "braam", 0.35); SC.punch(0.02, 0.06);
-SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 1");
+SC.natal(); SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 1");
 {
   const l1 = SC.fixo(["A", "BÍBLIA", "NUNCA", "DISSE"], 600, COL);
   const l2 = SC.fixo(["QUE", "ERAM"], 790, COL * 0.62);

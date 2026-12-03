@@ -143,8 +143,8 @@ const SC = (() => {
   }
   // selo de série no topo (fica o vídeo todo)
   function selo(serie, ep) {
-    const a1 = fixo([serie], 250, COL * 0.62); a1.forEach((w) => { w.alpha = 0.85; });
-    const a2 = fixo([ep], 318, COL * 0.16); a2.forEach((w) => { w.color = COR.esperanca; });
+    const a1 = fixo([serie], 300, COL * 0.66); a1.forEach((w) => { w.alpha = 0.95; });
+    const a2 = fixo(["✦ " + ep + " ✦"], 372, COL * 0.26); a2.forEach((w) => { w.color = COR.esperanca; });
     return [...a1, ...a2];
   }
   // legenda de POV: frase embaixo, palavra a palavra, sem impacto (tom de memória)
@@ -154,5 +154,45 @@ const SC = (() => {
       tl.set(wd, { y: y + 26, a: 0 }, Math.max(0, t0 - 0.02)); tl.to(wd, { y, a: 1, duration: 0.35, ease: "power2.out" }, t0); });
     return r;
   }
-  return { i, t, a, T, fim, fundo, punch, virada, fixo, pops, grande, fecho, COL, carimbo, selo, legenda };
+  // decoração de Natal: guirlanda com bolas e luzes no topo, neve leve e estrela no selo (desenhado sobre o fundo)
+  function natal() {
+    const base = window.FUNDO, rr = rng(2512);
+    const AG = Array.from({ length: 150 }, () => [rr(), rr(), rr(), rr()]);
+    const NEVE = Array.from({ length: 70 }, () => [rr(), rr(), rr(), rr()]);
+    const curva = (x) => 150 + 46 * Math.sin((x / W) * Math.PI);           // guirlanda caída no meio
+    const bolas = [[90, "#c8102e"], [250, "#F6B93B"], [410, "#c8102e"], [540, "#F6B93B"], [670, "#c8102e"], [830, "#F6B93B"], [990, "#c8102e"]];
+    window.FUNDO = (t, ctx) => {
+      base(t, ctx);
+      ctx.save();
+      // neve
+      for (const [u, v, r, q] of NEVE) {
+        const y = ((v * H + t * (40 + r * 50)) % (H + 40)) - 20, x = u * W + Math.sin(t * (0.6 + q) + q * 9) * 18;
+        ctx.fillStyle = `rgba(255,255,255,${0.25 + 0.35 * r})`; ctx.beginPath(); ctx.arc(x, y, 1.6 + r * 3, 0, 6.28); ctx.fill();
+      }
+      // galhos de pinheiro
+      for (const [u, v, r, q] of AG) {
+        const x = -30 + u * (W + 60), y = curva(x) + (v - 0.5) * 70;
+        ctx.save(); ctx.translate(x, y); ctx.rotate((q - 0.5) * 1.6);
+        ctx.fillStyle = r < 0.5 ? "#1f4d2b" : r < 0.8 ? "#2c6b3a" : "#163a20";
+        ctx.beginPath(); ctx.ellipse(0, 0, 34 + r * 20, 9, 0, 0, 6.28); ctx.fill(); ctx.restore();
+      }
+      // bolas penduradas
+      for (const [x, cor] of bolas) {
+        const y0 = curva(x) + 18, bal = Math.sin(t * 1.6 + x) * 4, y = y0 + 46;
+        ctx.strokeStyle = "rgba(246,185,59,.8)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + bal, y - 22); ctx.stroke();
+        const g = ctx.createRadialGradient(x + bal - 9, y - 9, 3, x + bal, y, 26); g.addColorStop(0, "#fff3d6"); g.addColorStop(0.25, cor); g.addColorStop(1, "#3a0a0a");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + bal, y, 24, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#c9a24a"; ctx.fillRect(x + bal - 7, y - 28, 14, 8);
+      }
+      // luzinhas piscando
+      ctx.globalCompositeOperation = "screen";
+      for (let k = 0; k < 22; k++) {
+        const x = 25 + k * 49, y = curva(x) - 8 + (k % 2) * 16, on = 0.45 + 0.55 * Math.max(0, Math.sin(t * 3 + k * 1.7));
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 22); g.addColorStop(0, `rgba(255,226,150,${on})`); g.addColorStop(1, "rgba(255,200,100,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 22, 0, 6.28); ctx.fill();
+      }
+      ctx.restore();
+    };
+  }
+  return { i, t, a, T, fim, fundo, punch, virada, fixo, pops, grande, fecho, COL, carimbo, selo, legenda, natal };
 })();

@@ -1,4 +1,4 @@
-// Short 04/12 — NATAL EP.2 · REFLEXÃO · José (Mateus 1:18–24). Voz: Gemini Sulafat.
+// Short 04/12 — NATAL EP.2 · REFLEXÃO · José (Mateus 1:18–24). Voz: Gemini Charon.
 /* global SC, word, asc, measure, sair, estilhacar, partir, tl, sfx, flash, anel, COR, W, DURACAO */
 const { t, a, COL } = SC;
 DURACAO = SC.fim() + 2.2;
@@ -20,7 +20,7 @@ SC.fundo(IMGS, [
 ], DURACAO);
 // abertura forte: impacto + zoom no instante 0 (o Short não começa parado nem mudo)
 sfx(0.02, "impacto_pesado", 0.8); sfx(0.02, "braam", 0.35); SC.punch(0.02, 0.06);
-SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 2");
+SC.natal(); SC.selo("O NATAL QUE NINGUÉM TE CONTOU", "EP. 2");
 {
   const l1 = SC.fixo(["JOSÉ", "IA"], 600, COL * 0.55);
   const l2 = SC.fixo(["ABANDONAR"], 780, COL); RED(...l2);
