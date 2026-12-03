@@ -133,5 +133,26 @@ const SC = (() => {
     pop(word(cta, { width: COL * 0.86, center: true }), tCta, 1430, { ganho: 0.5 });
     pop(word(ref, { width: COL * 0.62, center: true, alpha: 0.7 }), tRef, 1500, { ganho: 0.4 });
   }
-  return { i, t, a, T, fim, fundo, punch, virada, fixo, pops, grande, fecho, COL };
+  // carimbo (MITO / VERDADE): palavra que bate inclinada, de grande para o tamanho final
+  function carimbo(txt, t0, y, { cor = "#FF2A1A", w = 620, rot = -0.14, som = "impacto_pesado" } = {}) {
+    const wd = word(txt, { width: w, center: true, color: cor });
+    tl.set(wd, { y, a: 0, sx: 2.3, sy: 2.3, rot: rot * 1.6 }, Math.max(0, t0 - 0.01));
+    tl.to(wd, { a: 1, sx: 1, sy: 1, rot, duration: 0.16, ease: "power3.in" }, t0);
+    sfx(t0 + 0.14, som, 0.9); if (typeof shake === "function") shake(t0 + 0.15, 22);
+    return wd;
+  }
+  // selo de série no topo (fica o vídeo todo)
+  function selo(serie, ep) {
+    const a1 = fixo([serie], 250, COL * 0.62); a1.forEach((w) => { w.alpha = 0.85; });
+    const a2 = fixo([ep], 318, COL * 0.16); a2.forEach((w) => { w.color = COR.esperanca; });
+    return [...a1, ...a2];
+  }
+  // legenda de POV: frase embaixo, palavra a palavra, sem impacto (tom de memória)
+  function legenda(textos, tempos, y = 1380, w = COL * 0.95) {
+    const r = row(textos, { width: w, center: true });
+    r.forEach((wd, k) => { const t0 = tempos[Math.min(k, tempos.length - 1)];
+      tl.set(wd, { y: y + 26, a: 0 }, Math.max(0, t0 - 0.02)); tl.to(wd, { y, a: 1, duration: 0.35, ease: "power2.out" }, t0); });
+    return r;
+  }
+  return { i, t, a, T, fim, fundo, punch, virada, fixo, pops, grande, fecho, COL, carimbo, selo, legenda };
 })();
