@@ -1,0 +1,144 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Força para quem carrega tudo · amostra</title>
+<style>
+@font-face{font-family:Corm;src:url("../../../resource/fonts/Cormorant-700.woff2");font-weight:700}
+@font-face{font-family:Corm;src:url("../../../resource/fonts/Cormorant-600.woff2");font-weight:600}
+@font-face{font-family:Corm;src:url("../../../resource/fonts/Cormorant-600i.woff2");font-weight:600;font-style:italic}
+@font-face{font-family:Viet;src:url("../../../resource/fonts/BeVietnamPro-400.woff2");font-weight:400}
+@font-face{font-family:Viet;src:url("../../../resource/fonts/BeVietnamPro-Medium.ttf");font-weight:500}
+@font-face{font-family:Viet;src:url("../../../resource/fonts/BeVietnamPro-Bold.ttf");font-weight:700}
+@page{size:148mm 210mm;margin:0}
+:root{--papel:#f3ead6;--tinta:#2a1a10;--suave:#6b5440;--verm:#b3170c;--ouro:#b8862b;--escuro:#140d0a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Viet,sans-serif;color:var(--tinta);background:#888}
+.pg{width:148mm;height:210mm;position:relative;overflow:hidden;background:var(--papel);page-break-after:always;
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.35),rgba(0,0,0,0) 70%),radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 60%,rgba(80,50,20,.18));}
+.pad{padding:16mm 14mm}
+h1,h2,h3{font-family:Corm,serif;font-weight:700;letter-spacing:.02em}
+.rot{font-family:Viet;font-weight:700;font-size:6.8pt;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+p{font-size:9.6pt;line-height:1.62;margin:0 0 3.2mm}
+.linha{height:.4mm;background:var(--verm);width:22mm;margin:3mm 0 5mm}
+/* capa */
+.capa{background:var(--escuro)}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,9,7,.92) 0%,rgba(14,9,7,.55) 38%,rgba(14,9,7,.15) 60%,rgba(14,9,7,.85) 100%)}
+.capa .txt{position:absolute;top:17mm;left:0;right:0;text-align:center;color:#fff3dc;padding:0 10mm}
+.capa h1{font-size:30pt;line-height:1.02;margin:4mm 0 3mm;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.capa .sub{font-family:Corm;font-style:italic;font-weight:600;font-size:12.5pt;color:#f0d9a8}
+.capa .rod{position:absolute;bottom:12mm;left:0;right:0;text-align:center;color:#fff3dc}
+.capa .marca{font-family:Viet;font-weight:700;font-size:8pt;letter-spacing:.3em}
+.capa .marca b{color:#ff4a36}.capa .marca i{font-style:normal;color:#F6B93B}
+/* sumário */
+.sum h2{font-size:22pt;margin-top:2mm}
+.sum ol{list-style:none;columns:1}
+.sum li{display:grid;grid-template-columns:7mm 1fr;gap:2mm;padding:.75mm 0;border-bottom:.2mm solid rgba(42,26,16,.15);font-size:7.6pt;line-height:1.22}
+.sum li b{font-family:Corm;font-size:11pt;color:var(--verm);line-height:1}
+.sum li span em{font-style:normal;color:var(--suave);font-size:6.6pt;display:block}
+.sum .pad{padding:13mm 13mm}
+/* dia */
+.topo{height:70mm;position:relative;overflow:hidden}
+.topo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.topo .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,9,7,.15),rgba(243,234,214,0) 55%,var(--papel) 100%)}
+.topo .num{position:absolute;top:9mm;left:12mm;color:#fff3dc;font-family:Corm;font-weight:700;font-size:11pt;letter-spacing:.25em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.topo + .pad{padding-top:2mm}
+.dia h2{font-size:21pt;line-height:1.05}
+.leit{font-size:7.6pt;color:var(--suave);letter-spacing:.06em;margin-top:2mm}
+.verso{font-family:Corm;font-style:italic;font-weight:600;font-size:14pt;line-height:1.3;color:var(--tinta);border-left:.8mm solid var(--ouro);padding:1mm 0 1mm 4mm;margin:2mm 0 5mm}
+.verso small{display:block;font-family:Viet;font-style:normal;font-size:7pt;letter-spacing:.14em;color:var(--suave);margin-top:1.5mm}
+.bloco{margin:0 0 5mm}
+.bloco h3{font-size:12.5pt;color:var(--verm);margin-bottom:1.5mm}
+.linhas div{height:8mm;border-bottom:.25mm solid rgba(42,26,16,.25)}
+.oracao{background:rgba(184,134,43,.1);border-radius:2mm;padding:4mm 5mm;font-family:Corm;font-style:italic;font-weight:600;font-size:12pt;line-height:1.4}
+.pe{position:absolute;bottom:8mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:6.5pt;letter-spacing:.2em;color:var(--suave);text-transform:uppercase}
+/* fim */
+.fim{background:var(--escuro);color:#fff3dc}
+.fim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.fim .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,9,7,.95),rgba(14,9,7,.6) 50%,rgba(14,9,7,.95))}
+.fim .txt{position:absolute;inset:0;padding:22mm 14mm;text-align:center;display:flex;flex-direction:column;align-items:center}
+.fim h2{font-size:24pt;line-height:1.08;margin:4mm 0}
+.fim p{font-size:9.4pt;color:#f0e3c8}
+.botao{margin-top:6mm;background:#F6B93B;color:#1a0f08;font-weight:700;font-size:9pt;letter-spacing:.12em;padding:4mm 7mm;border-radius:10mm;text-transform:uppercase;text-decoration:none}
+</style></head><body>
+
+<section class="pg capa">
+  <img src="img/capa.jpg" alt=""><div class="veu"></div>
+  <div class="txt">
+    <div class="rot" style="color:#F6B93B">Devocional · 21 dias</div>
+    <h1>Força para quem carrega tudo</h1>
+    <div class="sub">21 dias com homens da Bíblia que quase desistiram</div>
+  </div>
+  <div class="rod"><div class="marca"><span>SALMO</span> <i>e</i> <b>PIMENTA</b></div></div>
+</section>
+
+<section class="pg sum"><div class="pad">
+  <div class="rot">Os 21 dias</div>
+  <h2>Homens que quase desistiram</h2>
+  <div class="linha"></div>
+  <ol>
+    <li><b>1</b><span>Quando você deu tudo e não sobrou nada<em>Elias · 1 Reis 19:1–8</em></span></li>
+    <li><b>2</b><span>Carregar todo mundo sozinho<em>Moisés · Números 11:10–17</em></span></li>
+    <li><b>3</b><span>O gigante que você mede errado<em>Davi · 1 Samuel 17</em></span></li>
+    <li><b>4</b><span>Quando você se acha fraco demais<em>Gideão · Juízes 6:11–16</em></span></li>
+    <li><b>5</b><span>Afundando na ansiedade<em>Pedro · Mateus 14:28–31</em></span></li>
+    <li><b>6</b><span>Injustiçado e esquecido<em>José do Egito · Gênesis 39–41</em></span></li>
+    <li><b>7</b><span>Quando você perde quase tudo<em>Jó · Jó 1–2; 42</em></span></li>
+    <li><b>8</b><span>Fugindo do que Deus pediu<em>Jonas · Jonas 1–2</em></span></li>
+    <li><b>9</b><span>A promessa que demora<em>Abraão · Gênesis 15; 21</em></span></li>
+    <li><b>10</b><span>Reconstruir com gente zombando<em>Neemias · Neemias 4</em></span></li>
+    <li><b>11</b><span>A luta de uma noite inteira<em>Jacó · Gênesis 32:22–31</em></span></li>
+    <li><b>12</b><span>Quando você erra feio<em>Davi · 2 Samuel 12; Salmo 51</em></span></li>
+    <li><b>13</b><span>Depois da maior vergonha<em>Pedro · João 21:15–19</em></span></li>
+    <li><b>14</b><span>Obedecer sem entender<em>José, marido de Maria · Mateus 1:18–24</em></span></li>
+    <li><b>15</b><span>Fazer o certo quando todos riem<em>Noé · Gênesis 6–7</em></span></li>
+    <li><b>16</b><span>Assumir um lugar grande demais<em>Josué · Josué 1:1–9</em></span></li>
+    <li><b>17</b><span>O espinho que não saiu<em>Paulo · 2 Coríntios 12:7–10</em></span></li>
+    <li><b>18</b><span>Voltar para casa<em>O filho pródigo · Lucas 15:11–24</em></span></li>
+    <li><b>19</b><span>Recomeçar com o nome sujo<em>Zaqueu · Lucas 19:1–10</em></span></li>
+    <li><b>20</b><span>Anos esperando na beira<em>O paralítico · João 5:1–9</em></span></li>
+    <li><b>21</b><span>Você não está sozinho<em>Elias · 1 Reis 19:9–18</em></span></li>
+  </ol>
+</div></section>
+
+<section class="pg dia">
+  <div class="topo"><img src="img/dia01.jpg" alt=""><div class="veu"></div><div class="num">DIA 1</div></div>
+  <div class="pad">
+    <div class="rot">Elias</div>
+    <h2>Quando você deu tudo e não sobrou nada</h2>
+    <div class="leit">LEITURA · 1 REIS 19:1–8</div>
+    <div class="linha"></div>
+    <p>Elias tinha acabado de viver o maior dia da vida dele. Fogo do céu, o povo de joelhos, a chuva voltando depois de três anos e meio. E, poucos dias depois, estava sentado debaixo de um arbusto no deserto, pedindo para morrer.</p>
+    <p>Talvez você conheça esse lugar. Não é o lugar de quem fracassou. É o lugar de quem deu tudo: no trabalho, em casa, nas contas do mês, na igreja. O homem que segura todo mundo, mas que ninguém pergunta como está.</p>
+    <p>Repare no que Deus fez. Não deu bronca. Não fez sermão. Não perguntou onde estava a fé dele. Deixou Elias dormir. Depois mandou pão e água. E disse: levanta e come, porque o caminho é longo demais para você.</p>
+  </div>
+  <div class="pe"><span>Força para quem carrega tudo</span><span>1</span></div>
+</section>
+
+<section class="pg dia"><div class="pad">
+  <p>Deus começou pelo corpo: sono, comida, descanso. Só depois veio a conversa, a direção, a missão.</p>
+  <p>Tem homem que acha que precisa resolver tudo sozinho, sem parar e sem pedir ajuda. Elias pensava que era o único que tinha sobrado. Não era. Deus tinha sete mil que ninguém via e um companheiro, Eliseu, para caminhar com ele.</p>
+  <p><b>Cansaço não é falta de fé.</b> Às vezes é só sinal de que você é humano. E Deus sabe disso.</p>
+  <div class="verso">“Levanta e come, porque o caminho é longo demais para você.”<small>1 REIS 19:7 · PARÁFRASE</small></div>
+  <div class="bloco"><h3>Para pensar</h3><p>O que está te esgotando hoje e que você tem carregado sem falar com ninguém?</p>
+    <div class="linhas"><div></div><div></div><div></div></div></div>
+</div><div class="pe"><span>Dia 1 · Elias</span><span>2</span></div></section>
+
+<section class="pg dia"><div class="pad">
+  <div class="bloco"><h3>Atitude do dia</h3>
+    <p>Escolha uma coisa concreta para cuidar do corpo hoje: dormir mais cedo, uma refeição sem pressa ou vinte minutos de caminhada. E conte para uma pessoa de confiança como você está de verdade.</p></div>
+  <div class="bloco"><h3>Uma conversa com Deus</h3>
+    <div class="oracao">Senhor, estou cansado. Não tenho muito para te oferecer hoje além de mim mesmo. Cuida de mim como cuidou de Elias, e me mostra que eu não estou sozinho. Amém.</div></div>
+  <div class="bloco"><h3>Anotações</h3><div class="linhas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+</div><div class="pe"><span>Dia 1 · Elias</span><span>3</span></div></section>
+
+<section class="pg fim">
+  <img src="img/fim.jpg" alt=""><div class="veu"></div>
+  <div class="txt">
+    <div class="rot" style="color:#F6B93B">Este foi o Dia 1 de 21</div>
+    <h2>Você não precisa carregar tudo sozinho</h2>
+    <p>Nos próximos 20 dias, Moisés, Davi, Gideão, Pedro, José, Jó e outros homens que quase desistiram vão caminhar com você. Uma leitura curta por dia, uma pergunta e uma atitude prática.</p>
+    <p>Inclui de presente: papéis de parede com as gravuras do canal.</p>
+    <a class="botao" href="#">Quero os 21 dias</a>
+    <p style="margin-top:8mm;font-size:7.5pt;letter-spacing:.2em">SALMO E PIMENTA · @salmoepimenta</p>
+  </div>
+</section>
+</body></html>
