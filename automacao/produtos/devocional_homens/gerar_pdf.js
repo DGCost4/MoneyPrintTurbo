@@ -6,7 +6,7 @@ const { chromium } = require("playwright"); const path = require("path");
   await p.pdf({ path: path.join(__dirname, arq.replace(".html", ".pdf")), width: "148mm", height: "210mm", printBackground: true, preferCSSPageSize: true });
   // prévias em PNG de cada página
   await p.setViewportSize({ width: 559, height: 794 });
-  const n = await p.evaluate(() => document.querySelectorAll(".pg").length);
+  const n = process.argv[3] === "sem-previa" ? 0 : await p.evaluate(() => document.querySelectorAll(".pg").length);
   for (let i = 0; i < n; i++) { const el = (await p.$$(".pg"))[i]; await el.screenshot({ path: path.join(__dirname, `previa_${i + 1}.png`) }); }
   await b.close(); console.log("ok", n);
 })();
