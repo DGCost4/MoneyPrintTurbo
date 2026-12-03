@@ -34,7 +34,7 @@ function pov(desde, chaves = {}) {
     const r = SC.legenda(txt, b.map((k) => PALAVRAS[k][1]), 1300, COL * Math.min(1, 0.075 * txt.join(" ").length));
     r.forEach((wd) => { const n = wd.text.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z]/g, ""); if (chaves[n]) wd.color = chaves[n]; });
     const prox = blocos[i + 1] ? PALAVRAS[blocos[i + 1][0]][1] : SC.t("comenta");
-    r.forEach((wd, j) => tl.to(wd, { a: 0, duration: 0.08 }, Math.max(prox - 0.12, PALAVRAS[b[j]][1] + 0.22)));
+    r.forEach((wd, j) => tl.set(wd, { a: 0, y: -3000 }, Math.max(prox - 0.06, PALAVRAS[b[j]][1] + 0.22)));   // some de vez (não depende do fade)
   });
   void P;
 }
